@@ -3,13 +3,5 @@
   "email": {
     "to": "guanmingchiu@gmail.com"
   },
-  "jobs": [
-    {
-      "name": "tvm",
-      "skill": "tvm-dev",
-      "path": "../tvm",
-      "enabled": true,
-      "schedule": { "cron": "0 6 * * *", "times": 1 }
-    }
-  ]
+  "jobs": []
 }

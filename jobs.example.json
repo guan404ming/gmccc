@@ -9,11 +9,11 @@
   },
   "jobs": [
     {
-      "name": "tvm",
-      "skill": "tvm-dev",
-      "path": "../tvm",
-      "enabled": true,
-      "schedule": { "cron": "0 6 * * *", "times": 1 }
+      "name": "example",
+      "skill": "dev-autodev",
+      "path": "/path/to/your/project",
+      "enabled": false,
+      "schedule": { "cron": "0 4 * * *", "times": 1 }
     }
   ]
 }
