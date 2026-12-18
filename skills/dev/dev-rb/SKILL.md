@@ -24,7 +24,7 @@ description: Rebase open PRs onto the default branch, resolve conflicts, and for
 2. Pick PRs:
    - With a `<PR_URL>`, take that PR only.
    - Else run `gh pr list -R <upstream repo> --author @me --state open --json number,headRefName,headRefOid`.
-   - Skip a PR whose head branch is in the upstream repository.
+   - Skip a PR whose head branch is in the upstream repository. For a GitHub stack, use /dev-stack sync.
 3. For each PR:
    - Fetch its head: `git fetch <upstream> pull/<n>/head`. Rebase this head, not a local branch.
    - Rebase in a temporary detached worktree, since the branch can be checked out elsewhere.
