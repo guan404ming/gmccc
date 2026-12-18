@@ -26,6 +26,8 @@ description: Review code changes for consistency, best practices, and convention
    - Minimal and clear comments
 
 4. **List issues** as polite suggestions. Only report real issues — do not pad the list.
+   - Write each comment in 20 words or fewer.
+   - Write as a person talks to a colleague: plain, warm, and direct.
    ```
    1. `src/Foo.ts:42` - Consider reusing existing `handleError` utility.
    2. `src/Bar.ts:15` - Duplicates logic from `src/utils/parse.ts`.
