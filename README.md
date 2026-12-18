@@ -3,13 +3,13 @@
 [![PyPI](https://img.shields.io/pypi/v/gmccc)](https://pypi.org/project/gmccc/)
 [![npm](https://img.shields.io/npm/v/gmccc)](https://www.npmjs.com/package/gmccc)
 
-CLI to install skills for Claude Code and Codex, and run Claude Code skills.
+CLI to install skills for Claude Code and Codex.
 
 ## Install
 
 ```bash
 npx gmccc i                # npm installer
-uv tool install gmccc      # PyPI full CLI
+uv tool install gmccc      # PyPI
 gmccc i
 ```
 
@@ -28,9 +28,4 @@ Codex:      $dev-pr-review
 | Command | Alias | Description |
 |---|---|---|
 | `gmccc install` | `gmccc i` | Install skills for Claude Code and Codex |
-| `gmccc uninstall` | `gmccc u` | Remove gmccc skills and config |
-| `gmccc run <name>` | `gmccc r <name>` | Run a specific job |
-| `gmccc config` | `gmccc c` | Create default config file |
-| `gmccc config <path>` | `gmccc c <path>` | Create config at custom path |
-| `gmccc info` | | Show the config path and jobs |
-| `gmccc test` | `gmccc t` | Simulate execution |
+| `gmccc uninstall` | `gmccc u` | Remove gmccc skills |

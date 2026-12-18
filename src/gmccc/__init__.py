@@ -1,15 +1,5 @@
-"""gmccc - Claude workflow automation."""
+"""gmccc - skill hub for Claude Code and Codex."""
 
-from gmccc.models import Config, EmailConfig, JobConfig
-from gmccc.runner import get_config, get_jobs, init, run_job, setup
+from gmccc.runner import setup, uninstall
 
-__all__ = [
-    "Config",
-    "EmailConfig",
-    "JobConfig",
-    "get_config",
-    "get_jobs",
-    "init",
-    "run_job",
-    "setup",
-]
+__all__ = ["setup", "uninstall"]

@@ -7,5 +7,3 @@ build/
 .env
 .ruff_cache/
 *.log
-jobs.local.json
-jobs.json

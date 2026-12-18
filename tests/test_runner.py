@@ -21,7 +21,7 @@ def make_skill(parent: Path, name: str, source: str) -> Path:
 
 
 class InstallTest(unittest.TestCase):
-    def test_setup_installs_both_agent_targets_without_config(self):
+    def test_setup_installs_both_agent_targets(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             targets = {
@@ -44,7 +44,7 @@ class InstallTest(unittest.TestCase):
                 patch.object(runner.subprocess, "run", side_effect=install),
                 redirect_stdout(io.StringIO()),
             ):
-                runner.setup(root / "missing.json")
+                runner.setup()
 
             self.assertTrue((targets["claude"] / "new/SKILL.md").exists())
             self.assertTrue((targets["codex"] / "new/SKILL.md").exists())
@@ -83,10 +83,6 @@ class InstallTest(unittest.TestCase):
     def test_uninstall_removes_only_managed_skills(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            config_dir = root / ".config/gmccc"
-            config_file = config_dir / "jobs.json"
-            config_dir.mkdir(parents=True)
-            config_file.write_text("{}")
             targets = {
                 "claude": root / ".claude/skills",
                 "codex": root / ".agents/skills",
@@ -97,8 +93,6 @@ class InstallTest(unittest.TestCase):
 
             with (
                 patch.dict(runner.SKILLS_DIRS, targets, clear=True),
-                patch.object(runner, "DEFAULT_CONFIG_DIR", config_dir),
-                patch.object(runner, "DEFAULT_CONFIG_FILE", root / "missing.json"),
                 redirect_stdout(io.StringIO()),
             ):
                 runner.uninstall()
@@ -106,7 +100,6 @@ class InstallTest(unittest.TestCase):
             for target in targets.values():
                 self.assertFalse((target / "managed").exists())
                 self.assertTrue((target / "other/SKILL.md").exists())
-            self.assertFalse(config_dir.exists())
 
 
 if __name__ == "__main__":
