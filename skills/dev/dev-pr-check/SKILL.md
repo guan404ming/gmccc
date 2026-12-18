@@ -1,46 +1,36 @@
 ---
 name: dev-pr-check
-description: Check the current branch diff for minimality, correctness with sufficient tests, and repo conventions.
+description: Check the current branch diff for minimality, correctness with sufficient tests, repo conventions, and duplicate upstream PRs.
 ---
 
-# pr-check - Three-Point Diff Check
+# PR Check
 
-Check the current branch diff (committed and working tree) against three criteria. Report findings, then fix violations if the user asks.
-
-## Instructions
-
-0. Detect the default branch: `BASE=$(git remote show upstream 2>/dev/null | sed -n 's/.*HEAD branch: //p') || BASE=main`
-1. Run `git diff $BASE...HEAD --stat` and `git status --short` to scope the diff
-2. Read the full diff. For every finding, cite `file:line`
+Check the branch diff against the default branch, committed and uncommitted. Cite `file:line` for each finding. Fix violations only if the user asks.
 
 ## Criteria
 
-### 1. Minimal
-
-- The smallest change that completes the requirement. Flag speculative features, unused exports, dead flexibility, duplication of existing code.
-- Comments and docstrings must be extremely simple: at most one line, imperative mood, only for non-obvious *why*. Flag anything longer, anything restating code, and narrating comments.
-
-### 2. Correct with sufficient tests
-
-- Every changed behaviour has a test that fails without the change. No more: do not test pre-existing logic, stdlib, or third-party code. Flag both missing coverage and over-testing.
-- Verify tests actually ran and passed. If unverified, say so, never claim.
-
-### 3. Convention
-
-- Code style, comment and docstring style, file naming, and file placement must follow the repo's existing patterns.
-- For every convention judgment, name the existing code being mirrored (e.g. "matches `tests/foo/test_bar.py`", "same pattern as `_setup_go_sdk_integration`"). A convention claim without a cited precedent does not count.
-- Check repo instruction files (CLAUDE.md, AGENTS.md, contributing docs) for hard rules the diff touches.
+1. **Minimal:** the smallest change for the requirement.
+   - Flag speculative features, unused exports, dead flexibility, and duplicated code.
+   - Flag comments that restate code or run past one line.
+2. **Correct + tests:** each changed behavior has a test that fails without the change.
+   - Flag missing tests, and tests of old logic, stdlib, or third-party code.
+   - Say if you did not run the tests.
+3. **Convention:** follow the repo, its `CLAUDE.md`, `AGENTS.md`, and contributing docs.
+   - Check style, comments, names, and file placement.
+   - Cite the existing code for each judgment, for example "matches `tests/foo/test_bar.py`".
+   - Drop a claim without a citation.
+4. **Not a duplicate:** no open upstream PR makes the same change.
+   - Run `gh search prs --repo <repo> --state open -- <terms>` with several term sets.
+   - Use name variants, for example `Gemma 4`, `gemma4`, and `Gemma-4`, and root-cause words.
+   - If an open PR makes the same change, report it first. Do not open another PR.
 
 ## Report
 
 ```
-**1. Minimal** — <pass/fail>: <findings with file:line, or what was verified>
-**2. Correct + tests** — <pass/fail>: <coverage map; note anything unverified>
-**3. Convention** — <pass/fail>: <each judgment with its cited precedent>
+**1. Minimal** — <pass/fail>: <findings, or what you verified>
+**2. Correct + tests** — <pass/fail>: <coverage map, and what is unverified>
+**3. Convention** — <pass/fail>: <each judgment with its precedent>
+**4. Not a duplicate** — <pass/fail>: <the terms you searched, and the open PR>
 ```
 
-## Rules
-
-- Terse findings, one line each. No essays.
-- Honest verdicts: surface known weaknesses and deliberate omissions instead of hiding them.
-- Do not invent findings to look thorough; "no issues" is a valid result.
+One line for each finding. Report known weaknesses. "No issues" is a valid result.

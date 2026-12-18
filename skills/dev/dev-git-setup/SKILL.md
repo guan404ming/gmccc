@@ -15,7 +15,7 @@ description: Set up git aliases.
 IMPORTANT: Do NOT use Bash or `git config` to set any aliases. Always use the Read and Edit tools on `~/.gitconfig` directly.
 
 1. Read `~/.gitconfig`.
-2. If an `[alias]` section exists, use the Edit tool to merge the aliases below into it. If it doesn't exist, use the Edit tool to append a new `[alias]` section.
+2. Merge the aliases below into `[alias]` with the Edit tool. Append the section if it is missing.
 3. Verify with `git config --global --list | grep alias`.
 
 ## Alias definitions

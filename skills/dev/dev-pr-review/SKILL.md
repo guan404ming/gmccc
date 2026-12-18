@@ -1,41 +1,39 @@
 ---
 name: dev-pr-review
-description: Review code changes for consistency, best practices, and conventions.
+description: Review code changes for consistency, best practices, and conventions, and pick which PRs from a list are worth a review.
 ---
 
 # Dev Review
 
 ## Usage
 ```
-/dev-pr-review                    # local branch vs main
-/dev-pr-review <PR_URL>           # checkout and review PR
+/dev-pr-review              # local branch vs the default branch
+/dev-pr-review <PR_URL>     # the PR
 ```
 
-## Instructions
+- Read the PR with `gh pr view` and `gh pr diff`.
+- Review only the changed lines. Read the full files for context.
+- Check reuse of helpers, duplication, consistency with nearby code, and comments.
 
-1. **Get changed files:**
-   - PR: `gh pr checkout <URL>` then `gh pr diff --name-only`
-   - Local: `git diff main --name-only`
-
-2. **Read the changed files.** Only focus on the changes — do not review unchanged code.
-
-3. **Review checklist:**
-   - Consistency with existing patterns
-   - Reuse existing utilities, components, and helpers
-   - No duplication
-   - Minimal and clear comments
-
-4. **List issues** as polite suggestions. Only report real issues — do not pad the list.
+Output:
+1. One sentence: is the change valuable or unnecessary.
+2. Real issues only, one line each: `` `src/Foo.ts:42` - Reuse the existing `handleError` ``.
    - Write each comment in 20 words or fewer.
    - Write as a person talks to a colleague: plain, warm, and direct.
-   ```
-   1. `src/Foo.ts:42` - Consider reusing existing `handleError` utility.
-   2. `src/Bar.ts:15` - Duplicates logic from `src/utils/parse.ts`.
-   ```
+3. Verdict: **Approved**, **Approved with comments**, or **Request changes**.
 
-5. **Start** the verdict with a one-sentence summary of whether this change is valuable or unnecessary.
+## Pick
 
-6. **End** with a verdict:
-   - **Approved** — no issues found, good to merge.
-   - **Approved with comments** — minor suggestions, but OK to merge as-is.
-   - **Request changes** — blocking issues that should be fixed before merge.
+When you choose from a list of PRs, review a PR only if both are true:
+
+1. It has real value: a bug fix, a feature that users asked for, or a needed refactor.
+2. A quick look shows that a person wrote it: a short, specific description, and a diff of a normal size for the change.
+
+Skip these:
+- An easter egg, a joke, or a novelty feature.
+- A large diff with a long generated description and no linked issue.
+- A draft, a backport, or a dependency bump.
+
+Rank the PRs that pass by completeness: tests, passing CI, a linked issue, and a clear description. Pick the top `max`, or the top one when you run it by hand.
+
+If nothing fits, report `no PR worth review`.

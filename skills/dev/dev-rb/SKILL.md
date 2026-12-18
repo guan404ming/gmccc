@@ -11,24 +11,34 @@ description: Rebase open PRs onto the default branch, resolve conflicts, and for
 /dev-rb <PR_URL>   # only that PR
 ```
 
-## Instructions
+## Remotes
 
-1. **Sync:** detect the default branch (`git remote show upstream 2>/dev/null | sed -n 's/.*HEAD branch: //p'`, fallback to `main`), checkout it and run `git sync`.
+- Find your login with `gh api user --jq .login`.
+- The fork is the remote whose URL contains `github.com/<login>/`.
+- The upstream is the other remote. Never push to it.
+- Read the default branch with `git remote show <upstream> | sed -n 's/.*HEAD branch: //p'`.
 
-2. **Pick PRs:**
-   - With a `<PR_URL>` arg, operate on that PR only.
-   - Otherwise list mine: `gh pr list --author "@me" --state open --json number,headRefName`.
+## Steps
 
-3. **For each PR branch:**
-   - `git checkout <branch>` and `git rebase <default>`.
-   - On conflict, resolve it in the source files, `git add` them, `git rebase --continue`. Never `git rebase --skip`. If a conflict is not safely resolvable, abort that branch with `git rebase --abort` and report it.
-   - `git push origin <branch> --force-with-lease`.
-
-4. **Checkout the default branch** when done.
-
-5. **Report** one line per PR: clean / resolved conflicts / skipped.
+1. Run `git fetch <upstream> <default>`.
+2. Pick PRs:
+   - With a `<PR_URL>`, take that PR only.
+   - Else run `gh pr list -R <upstream repo> --author @me --state open --json number,headRefName,headRefOid`.
+   - Skip a PR whose head branch is in the upstream repository.
+3. For each PR:
+   - Fetch its head: `git fetch <upstream> pull/<n>/head`. Rebase this head, not a local branch.
+   - Rebase in a temporary detached worktree, since the branch can be checked out elsewhere.
+   - Run `git rebase <upstream>/<default>`.
+   - On a conflict, fix the source files, `git add` them, and run `git rebase --continue`.
+   - Never run `git rebase --skip`.
+   - If a conflict is not safe to fix, run `git rebase --abort` and report it.
+   - Run the tests of the package that had a conflict.
+   - Push: `git push <fork> <new>:refs/heads/<branch> --force-with-lease=refs/heads/<branch>:<headRefOid>`.
+4. Move a local branch or clean worktree to the new head only if it matched the old head.
+5. Remove the temporary worktree.
+6. Report one line for each PR: clean, resolved conflicts, or skipped.
 
 ## Rules
 
-- Always `--force-with-lease`, never plain `--force`.
-- Do not change PR content, only rebase.
+- Always use `--force-with-lease` with the PR head. Never use plain `--force`.
+- Do not change PR content. Only rebase.
