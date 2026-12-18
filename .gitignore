@@ -7,6 +7,5 @@ build/
 .env
 .ruff_cache/
 *.log
-.scheduler.pid
 jobs.local.json
 jobs.json

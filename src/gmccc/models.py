@@ -3,14 +3,6 @@
 from pydantic import BaseModel
 
 
-class ScheduleConfig(BaseModel):
-    """Schedule configuration."""
-
-    cron: str
-    times: int = 1
-    timeout: int = 7200  # seconds, default 2 hours
-
-
 class JobConfig(BaseModel):
     """Job configuration."""
 
@@ -19,7 +11,7 @@ class JobConfig(BaseModel):
     path: str
     prompt: str = ""
     enabled: bool = False
-    schedule: ScheduleConfig
+    timeout: int = 7200  # seconds, default 2 hours
 
     model_config = {"extra": "forbid"}
 

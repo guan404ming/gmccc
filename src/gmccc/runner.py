@@ -31,10 +31,9 @@ EXAMPLE_CONFIG = {
     "jobs": [
         {
             "name": "example",
-            "skill": "dev-autodev",
+            "skill": "dev-pr-review",
             "path": "/path/to/your/project",
             "enabled": False,
-            "schedule": {"cron": "0 4 * * *", "times": 1},
         }
     ],
 }
@@ -231,7 +230,7 @@ def run_job(
     logs_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     log_file = logs_dir / f"{config.name}_{timestamp}.log"
-    timeout = config.schedule.timeout
+    timeout = config.timeout
 
     print(f"Running {config.name} (/{config.skill})")
     print(f"Log: {log_file}")

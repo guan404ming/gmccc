@@ -10,10 +10,9 @@
   "jobs": [
     {
       "name": "example",
-      "skill": "dev-autodev",
+      "skill": "dev-pr-review",
       "path": "/path/to/your/project",
-      "enabled": false,
-      "schedule": { "cron": "0 4 * * *", "times": 1 }
+      "enabled": false
     }
   ]
 }
