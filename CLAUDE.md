@@ -3,7 +3,7 @@
 - No Explore agent.
 - Minimal, clean changes. Reuse, don't duplicate.
 - No comments or docstrings anywhere, inline included. Exceptions: license headers, lint/type directives. Binds all subagents.
-- Docs and docstrings are for human readers. Do not add a detail of your change to them. Change one only when your change makes it false.
+- Comments, docs, and docstrings are for human readers. Do not add a detail of your change to them. Change one only when your change makes it false.
 - Imports at top of file only, never inline, unless the file's own convention differs.
 - Simplest implementation that meets current needs; no speculative abstraction, config, or indirection.
 - Reuse existing dependencies before adding code or packages; check docs/types first.
