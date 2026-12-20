@@ -8,6 +8,7 @@
 - Simplest implementation that meets current needs; no speculative abstraction, config, or indirection.
 - Reuse existing dependencies before adding code or packages; check docs/types first.
 - No em dashes.
+- No semicolons in text. Use two sentences. Code syntax is the exception.
 - No fabrication; if unverified, say so.
 - Commits: short imperative ~50-char subject, capitalized, no trailing period, no co-authors.
 - Check upstream and my fork for open PRs from the fork branch. Include drafts.
