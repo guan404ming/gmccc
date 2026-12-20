@@ -13,8 +13,11 @@ description: Address PR review comments, fix valid ones and draft replies for in
 1. Get the comments with `gh pr view <URL> --json reviews` and `gh api --paginate repos/{owner}/{repo}/pulls/{number}/comments`.
 2. For each comment, decide if it is correct and fits the project patterns.
 3. Fix each valid comment in the source. Fix only what the reviewer asks. Do not commit.
-4. For each invalid comment, draft a one-sentence reply that says why. Do not post it.
-5. Be polite without more words. Open at most one reply with "Thanks," or "Good catch," and cut other words to fit.
+4. For each invalid comment, draft a reply that says why. Do not post it.
+5. Write each reply in 20 words or fewer.
+6. Write as a person talks to a colleague: plain, warm, and direct.
+7. Do not repeat the reviewer, the diff, or another reply.
+8. Open at most one reply with "Thanks," or "Good catch,".
 
 Output:
 ```
