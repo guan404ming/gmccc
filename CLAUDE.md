@@ -8,9 +8,11 @@
 - Reuse existing dependencies before adding code or packages; check docs/types first.
 - No em dashes.
 - No fabrication; if unverified, say so.
-- Commits: short imperative ~50-char subject, capitalized, no trailing period, no co-authors. Don't commit unless asked.
+- Commits: short imperative ~50-char subject, capitalized, no trailing period, no co-authors.
+- Check upstream and my fork for open PRs from the fork branch. Include drafts.
+- If both checks confirm no open PR, commit only the requested code changes. Push to that branch on my fork without asking. Otherwise, leave changes uncommitted unless I ask.
 - Follow repo conventions.
-- Don't post to GitHub.
+- Do not post to GitHub or open PRs.
 - Keep responses concise and short.
 - Write agent-facing text in ASD-STE100 style: active voice, simple tenses, one instruction per short sentence, plainest word, no phrasal verbs, passive voice, or hedging.
 - For PR descriptions, use the dev-pr-summarize skill.
