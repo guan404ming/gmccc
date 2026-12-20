@@ -22,7 +22,10 @@ Check the branch diff against the default branch, committed and uncommitted. Cit
 4. **Not a duplicate:** no open upstream PR makes the same change.
    - Run `gh search prs --repo <repo> --state open -- <terms>` with several term sets.
    - Use name variants, for example `Gemma 4`, `gemma4`, and `Gemma-4`, and root-cause words.
-   - If an open PR makes the same change, report it first. Do not open another PR.
+   - Search for the problem the change solves, not only its name. Another PR can use other words.
+   - Read the comments of the maintainer on the nearest merged PR. Search the terms they use.
+   - Search open issues and RFCs with the same terms.
+   - If an open PR or RFC covers the same change, report it first. Do not open another PR.
 
 ## Report
 
