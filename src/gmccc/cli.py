@@ -7,7 +7,9 @@ from gmccc.runner import setup, uninstall
 
 
 def main():
-    parser = argparse.ArgumentParser(description="gmccc - skill hub for Claude Code and Codex")
+    parser = argparse.ArgumentParser(
+        description="gmccc - skill hub for Claude Code and Codex"
+    )
     aliases = {"i": "install", "u": "uninstall"}
     parser.add_argument(
         "command",

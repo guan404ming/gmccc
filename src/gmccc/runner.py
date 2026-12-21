@@ -24,9 +24,7 @@ def setup():
     cmd = ["npx", "--yes", "openskills", "install", repo, "--global", "-y"]
     print(f"Installing skills from {repo}...")
     subprocess.run(cmd, check=True)
-    count = _install_repo_skills(
-        SKILLS_DIRS["claude"], SKILLS_DIRS["codex"], repo
-    )
+    count = _install_repo_skills(SKILLS_DIRS["claude"], SKILLS_DIRS["codex"], repo)
     print(f"Installed {count} Codex skills in {SKILLS_DIRS['codex']}")
     print("Installing global rules...")
     with urlopen(RULES_URL) as response:
