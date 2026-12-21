@@ -7,6 +7,7 @@
 - Imports at top of file only, never inline, unless the file's own convention differs.
 - Simplest implementation that meets current needs; no speculative abstraction, config, or indirection.
 - Reuse existing dependencies before adding code or packages; check docs/types first.
+- Add only the one or two key tests that prove the change. Reviewers ask to remove extra tests.
 - No em dashes.
 - No semicolons in text. Use two sentences. Code syntax is the exception.
 - No fabrication; if unverified, say so.
