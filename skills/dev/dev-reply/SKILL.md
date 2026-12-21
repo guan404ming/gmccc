@@ -16,7 +16,7 @@ description: Address PR review comments, fix valid ones and draft replies for in
 4. For each invalid comment, draft a reply that says why. Do not post it.
 5. Write each reply in 20 words or fewer.
 6. Write as a person talks to a colleague: plain, warm, and direct.
-7. Do not repeat the reviewer, the diff, or another reply.
+7. Do not repeat the point or the suggestion of the reviewer, the diff, or another reply. Say only what is new.
 8. Open at most one reply with "Thanks," or "Good catch,".
 9. Do not use a colon in a reply. Use two sentences.
 
