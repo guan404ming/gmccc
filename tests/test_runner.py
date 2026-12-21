@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import mock_open, patch
 
 import gmccc.runner as runner
 from gmccc.runner import _install_repo_skills
@@ -39,15 +39,21 @@ class InstallTest(unittest.TestCase):
                     runner.DEFAULT_SKILLS_REPO,
                 )
 
+            rules_files = [root / ".claude/CLAUDE.md", root / ".codex/AGENTS.md"]
+
             with (
                 patch.dict(runner.SKILLS_DIRS, targets, clear=True),
+                patch.object(runner, "RULES_FILES", rules_files),
                 patch.object(runner.subprocess, "run", side_effect=install),
+                patch.object(runner, "urlopen", mock_open(read_data=b"# Rules\n")),
                 redirect_stdout(io.StringIO()),
             ):
                 runner.setup()
 
             self.assertTrue((targets["claude"] / "new/SKILL.md").exists())
             self.assertTrue((targets["codex"] / "new/SKILL.md").exists())
+            for rules_file in rules_files:
+                self.assertEqual(rules_file.read_bytes(), b"# Rules\n")
 
     def test_installs_repo_skills_and_preserves_other_sources(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -90,9 +96,14 @@ class InstallTest(unittest.TestCase):
             for target in targets.values():
                 make_skill(target, "managed", runner.DEFAULT_SKILLS_REPO)
                 make_skill(target, "other", "other/repo")
+            rules_files = [root / ".claude/CLAUDE.md", root / ".codex/AGENTS.md"]
+            for rules_file in rules_files:
+                rules_file.parent.mkdir(parents=True, exist_ok=True)
+                rules_file.write_text("# Rules\n")
 
             with (
                 patch.dict(runner.SKILLS_DIRS, targets, clear=True),
+                patch.object(runner, "RULES_FILES", rules_files),
                 redirect_stdout(io.StringIO()),
             ):
                 runner.uninstall()
@@ -100,6 +111,8 @@ class InstallTest(unittest.TestCase):
             for target in targets.values():
                 self.assertFalse((target / "managed").exists())
                 self.assertTrue((target / "other/SKILL.md").exists())
+            for rules_file in rules_files:
+                self.assertFalse(rules_file.exists())
 
 
 if __name__ == "__main__":

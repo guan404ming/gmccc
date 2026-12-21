@@ -1,19 +1,25 @@
-"""Install and remove skills via openskills."""
+"""Install and remove skills via openskills, and the global rules."""
 
 import json
 import shutil
 import subprocess
 from pathlib import Path
+from urllib.request import urlopen
 
 DEFAULT_SKILLS_REPO = "guan404ming/gmccc"
 SKILLS_DIRS = {
     "claude": Path.home() / ".claude" / "skills",
     "codex": Path.home() / ".agents" / "skills",
 }
+RULES_URL = f"https://raw.githubusercontent.com/{DEFAULT_SKILLS_REPO}/main/CLAUDE.md"
+RULES_FILES = [
+    Path.home() / ".claude" / "CLAUDE.md",
+    Path.home() / ".codex" / "AGENTS.md",
+]
 
 
 def setup():
-    """Install skills globally via openskills."""
+    """Install skills globally via openskills, then the global rules."""
     repo = DEFAULT_SKILLS_REPO
     cmd = ["npx", "--yes", "openskills", "install", repo, "--global", "-y"]
     print(f"Installing skills from {repo}...")
@@ -22,11 +28,17 @@ def setup():
         SKILLS_DIRS["claude"], SKILLS_DIRS["codex"], repo
     )
     print(f"Installed {count} Codex skills in {SKILLS_DIRS['codex']}")
-    print("Skills installed.")
+    print("Installing global rules...")
+    with urlopen(RULES_URL) as response:
+        rules = response.read()
+    for rules_file in RULES_FILES:
+        rules_file.parent.mkdir(parents=True, exist_ok=True)
+        rules_file.write_bytes(rules)
+    print("Done.")
 
 
 def uninstall():
-    """Remove skills."""
+    """Remove skills and the global rules."""
     removed = 0
     for agent, skills_dir in SKILLS_DIRS.items():
         count = _remove_repo_skills(skills_dir, DEFAULT_SKILLS_REPO)
@@ -35,6 +47,9 @@ def uninstall():
 
     if not removed:
         print("No gmccc skills found")
+
+    for rules_file in RULES_FILES:
+        rules_file.unlink(missing_ok=True)
 
     print("Done.")
 
