@@ -18,8 +18,9 @@ description: Address PR review comments, fix valid ones and draft replies for in
 6. Write as a person talks to a colleague: plain, warm, and direct.
 7. Do not repeat the point or the suggestion of the reviewer, the diff, or another reply. Say only what is new.
 8. When the reviewer proposes an approach, agree in a few words first. Then say what changed.
-9. Vary the opening. Do not flatter. Open at most one reply with "Thanks," or "Good catch,".
-10. Do not use a colon in a reply. Use two sentences.
+9. Vary the sentence form. Do not flatter.
+10. Start at most one reply with a short word and a comma, for example "Done," "Thanks," or "Good catch,".
+11. Do not use a colon in a reply. Use two sentences.
 
 Output:
 ```
